@@ -1,6 +1,6 @@
 {
   "name": "gladys-computherm",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Gladys Assistant integration for Computherm B Series Wi-Fi thermostats (cloud).",
   "type": "module",
