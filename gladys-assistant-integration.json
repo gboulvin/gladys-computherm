@@ -3,177 +3,403 @@
   "type": "device",
   "name": "Computherm",
   "description": {
-    "en": "Thermostats Wi-Fi Computherm",
-    "fr": "Intégration Computherm pour Gladys Assistant.",
-    "de": "Computherm-Integration für Gladys Assistant.",
-    "es": "Integración de Computherm para Gladys Assistant."
+    "en": "Control Computherm B Series Wi-Fi thermostats through the cloud",
+    "fr": "Pilotez vos thermostats Wi-Fi Computherm série B via le cloud",
+    "de": "Computherm B-Serie WLAN-Thermostate über die Cloud steuern",
+    "es": "Controle los termostatos Wi-Fi Computherm serie B desde la nube"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-computherm:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-computherm/main/cover.png",
   "categories": ["climate"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Computherm account",
+        "fr": "Compte Computherm",
+        "de": "Computherm-Konto",
+        "es": "Cuenta Computherm"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Sign in with the account of the Computherm B Series app. Thermostats are read from the Computherm cloud.",
+        "fr": "Connectez-vous avec le compte de l'application Computherm série B. Les thermostats sont lus depuis le cloud Computherm.",
+        "de": "Melden Sie sich mit dem Konto der Computherm-B-Serie-App an. Die Thermostate werden aus der Computherm-Cloud gelesen.",
+        "es": "Inicie sesión con la cuenta de la aplicación Computherm serie B. Los termostatos se leen desde la nube Computherm."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "name@example.com",
+        "fr": "nom@exemple.fr",
+        "de": "name@beispiel.de",
+        "es": "nombre@ejemplo.es"
+      }
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
-      },
-      "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "required": true
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_account",
+      "label": {
+        "en": "Test the account",
+        "fr": "Tester le compte",
+        "de": "Konto testen",
+        "es": "Probar la cuenta"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "heating_changed",
+      "label": {
+        "en": "Heating switched",
+        "fr": "Chauffe modifiée",
+        "de": "Heizung umgeschaltet",
+        "es": "Calefacción cambiada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A thermostat started or stopped heating.",
+        "fr": "Un thermostat a démarré ou arrêté la chauffe.",
+        "de": "Ein Thermostat hat die Heizung ein- oder ausgeschaltet.",
+        "es": "Un termostato ha iniciado o detenido la calefacción."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "on",
+              "label": {
+                "en": "Heating",
+                "fr": "Chauffe",
+                "de": "Heizt",
+                "es": "Calentando"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Stopped",
+                "fr": "Arrêt",
+                "de": "Aus",
+                "es": "Detenida"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "device_name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "New state (on/off)",
+            "fr": "Nouvel état (on/off)",
+            "de": "Neuer Zustand (on/off)",
+            "es": "Nuevo estado (on/off)"
+          }
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature (°C)",
+            "fr": "Température (°C)",
+            "de": "Temperatur (°C)",
+            "es": "Temperatura (°C)"
+          }
+        },
+        {
+          "key": "target",
+          "type": "number",
+          "label": {
+            "en": "Target (°C)",
+            "fr": "Consigne (°C)",
+            "de": "Soll (°C)",
+            "es": "Consigna (°C)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "went_offline",
+      "label": {
+        "en": "Thermostat offline",
+        "fr": "Thermostat hors ligne",
+        "de": "Thermostat offline",
+        "es": "Termostato sin conexión"
+      },
+      "description": {
+        "en": "A thermostat lost its connection to the cloud.",
+        "fr": "Un thermostat a perdu sa connexion au cloud.",
+        "de": "Ein Thermostat hat die Verbindung zur Cloud verloren.",
+        "es": "Un termostato ha perdido la conexión con la nube."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "set_target_temperature",
+      "label": {
+        "en": "Set the target temperature",
+        "fr": "Régler la température de consigne",
+        "de": "Solltemperatur einstellen",
+        "es": "Ajustar la temperatura objetivo"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Switch the thermostat to manual mode at this temperature.",
+        "fr": "Passe le thermostat en manuel à cette température.",
+        "de": "Schaltet das Thermostat auf manuell mit dieser Temperatur.",
+        "es": "Pasa el termostato a manual con esta temperatura."
+      },
+      "timeout_seconds": 20,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          },
           "required": true
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature (°C)",
+            "fr": "Température (°C)",
+            "de": "Temperatur (°C)",
+            "es": "Temperatura (°C)"
+          },
+          "required": true,
+          "default": 20,
+          "min": 5,
+          "max": 30
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "target",
+          "type": "number",
+          "label": {
+            "en": "Applied target (°C)",
+            "fr": "Consigne appliquée (°C)",
+            "de": "Angewandter Sollwert (°C)",
+            "es": "Consigna aplicada (°C)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_mode",
+      "label": {
+        "en": "Set the thermostat mode",
+        "fr": "Changer le mode du thermostat",
+        "de": "Thermostat-Modus ändern",
+        "es": "Cambiar el modo del termostato"
+      },
+      "description": {
+        "en": "Turn off, set manual or follow the schedule.",
+        "fr": "Éteint, passe en manuel ou suit le programme.",
+        "de": "Ausschalten, manuell oder nach Zeitplan.",
+        "es": "Apaga, pasa a manual o sigue el programa."
+      },
+      "timeout_seconds": 20,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Thermostat",
+            "fr": "Thermostat",
+            "de": "Thermostat",
+            "es": "Termostato"
+          },
+          "required": true
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "required": true,
+          "default": "SCHEDULE",
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          },
+          "options": [
+            {
+              "value": "OFF",
+              "label": {
+                "en": "Off",
+                "fr": "Éteint",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            },
+            {
+              "value": "MANUAL",
+              "label": {
+                "en": "Manual",
+                "fr": "Manuel",
+                "de": "Manuell",
+                "es": "Manual"
+              }
+            },
+            {
+              "value": "SCHEDULE",
+              "label": {
+                "en": "Schedule",
+                "fr": "Programme",
+                "de": "Zeitplan",
+                "es": "Programa"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Applied mode",
+            "fr": "Mode appliqué",
+            "de": "Angewandter Modus",
+            "es": "Modo aplicado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_thermostats",
+      "label": {
+        "en": "Refresh the thermostats",
+        "fr": "Rafraîchir les thermostats",
+        "de": "Thermostate aktualisieren",
+        "es": "Actualizar los termostatos"
+      },
+      "description": {
+        "en": "Read the thermostats from the cloud now.",
+        "fr": "Lit les thermostats depuis le cloud maintenant.",
+        "de": "Liest die Thermostate jetzt aus der Cloud.",
+        "es": "Lee los termostatos de la nube ahora."
+      },
+      "timeout_seconds": 20,
+      "outputs": [
+        {
+          "key": "count",
+          "type": "number",
+          "label": {
+            "en": "Thermostats found",
+            "fr": "Thermostats trouvés",
+            "de": "Gefundene Thermostate",
+            "es": "Termostatos encontrados"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "thermostats",
+      "label": {
+        "en": "Thermostats",
+        "fr": "Thermostats",
+        "de": "Thermostate",
+        "es": "Termostatos"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Temperature, target and heating of each thermostat.",
+        "fr": "Température, consigne et chauffe de chaque thermostat.",
+        "de": "Temperatur, Sollwert und Heizung jedes Thermostats.",
+        "es": "Temperatura, consigna y calefacción de cada termostato."
+      },
+      "icon": "thermometer",
+      "action_timeout_seconds": 20
     }
   ]
 }

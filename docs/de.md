@@ -1,6 +1,6 @@
 # Computherm
 
-Computherm-Integration für Gladys Assistant.
+Steuern Sie Ihre Computherm B-Serie WLAN-Thermostate (B300, B300RF, B400RF) über die Computherm-Cloud in Gladys.
 
 ## Installation
 
@@ -10,12 +10,16 @@ Computherm-Integration für Gladys Assistant.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Öffnen Sie den Reiter **Konfiguration**, geben Sie E-Mail und Passwort Ihres Kontos der Computherm-B-Serie-App ein und speichern Sie. Mit **Konto testen** prüfen Sie die Verbindung. Die Integration nutzt nur die Cloud: Die Thermostate müssen in der Computherm-App online sein. Das Passwort wird als Geheimnis gespeichert und nie protokolliert.
 
 ## Verwendung
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Starten Sie eine Suche: Jedes Thermostat des Kontos erscheint mit Temperatur, Solltemperatur (änderbar) und einem schreibgeschützten Heizstatus. Die Werte werden einmal pro Minute aktualisiert. Eine neue Solltemperatur schaltet das Thermostat in den manuellen Modus.
 
-## Hilfe
+## Szenen und Dashboards
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-computherm/issues).
+- **Auslöser**: _Heizung umgeschaltet_ (das Thermostat hat die Heizung ein- oder ausgeschaltet) und _Thermostat offline_.
+- **Aktionen**: _Solltemperatur einstellen_, _Thermostat-Modus ändern_ (aus, manuell, Zeitplan) und _Thermostate aktualisieren_.
+- **Widget**: _Thermostate_ zeigt Temperatur, Sollwert und Heizung jedes Thermostats mit einer Aktualisieren-Schaltfläche.
+
+Hinweis: Die Werte stammen aus der REST-API der Cloud und werden nicht in Echtzeit gepusht.

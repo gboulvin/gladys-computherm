@@ -1,8 +1,8 @@
 # Computherm
 
-Thermostats Wi-Fi Computherm
+Control Computherm B Series Wi-Fi thermostats from Gladys, through the Computherm cloud.
 
-_Intégration Computherm pour Gladys Assistant._
+_Pilotez vos thermostats Wi-Fi Computherm série B depuis Gladys._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 

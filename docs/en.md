@@ -1,6 +1,6 @@
 # Computherm
 
-Thermostats Wi-Fi Computherm
+Control your Computherm B Series Wi-Fi thermostats (B300, B300RF, B400RF) from Gladys, through the Computherm cloud.
 
 ## Installation
 
@@ -10,12 +10,16 @@ Thermostats Wi-Fi Computherm
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and enter the e-mail and password of your Computherm B Series app account, then save. Use **Test the account** to check the connection. The integration only uses the cloud: the thermostats must be online in the Computherm app. Your password is stored as a secret and never logged.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Run a scan: each thermostat of the account appears with its temperature, its target temperature (you can change it) and a read-only heating state. Values are refreshed once a minute. Changing the target temperature switches the thermostat to manual mode.
 
-## Help
+## Scenes and dashboards
 
-A question or a problem? Ask on the [Gladys community forum](https://community.gladysassistant.com) or open an issue on the [GitHub repository](https://github.com/gboulvin/gladys-computherm/issues).
+- **Triggers**: _Heating switched_ (the thermostat started or stopped heating) and _Thermostat offline_.
+- **Actions**: _Set the target temperature_, _Set the thermostat mode_ (off, manual, schedule) and _Refresh the thermostats_.
+- **Widget**: _Thermostats_ shows the temperature, target and heating of every thermostat, with a refresh button.
+
+Note: values come from the cloud REST API and are not pushed in real time.
