@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b3d6e"/>
+      <stop offset="1" stop-color="#0e6ba8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- Wi-Fi arcs -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="14" stroke-linecap="round">
+    <path d="M520 130 a110 110 0 0 1 150 0"/>
+    <path d="M495 100 a150 150 0 0 1 200 0"/>
+  </g>
+  <!-- Thermostat body -->
+  <rect x="470" y="150" width="250" height="250" rx="44" fill="#ffffff"/>
+  <circle cx="595" cy="275" r="88" fill="#e8f1f8" stroke="#0b3d6e" stroke-width="8"/>
+  <text x="595" y="292" font-family="DejaVu Sans, Arial, sans-serif" font-size="52" font-weight="700" text-anchor="middle" fill="#0b3d6e">21°</text>
+  <path d="M595 205 c-14 16 -14 28 0 36 c14 -8 14 -20 0 -36z" fill="#f2711c"/>
+  <!-- Name -->
+  <text x="60" y="270" font-family="DejaVu Sans, Arial, sans-serif" font-size="78" font-weight="700" fill="#ffffff">Computherm</text>
+  <text x="62" y="325" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#cfe6f6">Wi-Fi thermostats</text>
+  <rect x="62" y="350" width="120" height="8" rx="4" fill="#f2711c"/>
+</svg>
